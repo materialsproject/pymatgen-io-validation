@@ -24,7 +24,7 @@ class CheckCommonErrors(BaseValidator):
 
     name: str = "Check common errors"
     valid_max_magmoms: dict[str, float] = Field(
-        default_factory=lambda: {"Gd": 10.0, "Eu": 10.0},
+        default_factory=lambda: {"Gd": 10.0, "Eu": 10.0, "Tb": 10.0},
         description="Dict of maximum magmoms corresponding to a given element.",
     )
     exclude_elements: set[str] = Field(

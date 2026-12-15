@@ -424,6 +424,21 @@ def test_common_error_checks(object_name):
     )
     run_check(vf, "MAGNETISM", False)
 
+    # Tb3+ (4f8) has a 6 muB spin moment, so Tb shares the 10 muB cap of Gd and Eu
+    for tb_magmom, valid in ((6.0, True), (11.0, False)):
+        vf = copy.deepcopy(vf_og)
+        vf.user_input.incar["ISPIN"] = 2
+        vf.user_input.structure = Structure(
+            lattice=[[2.9, 0, 0], [0, 2.9, 0], [0, 0, 2.9]],
+            species=["Tb", "Tb"],
+            coords=[[0, 0, 0], [0.5, 0.5, 0.5]],
+        )
+        vf.outcar.magnetization = (
+            {"s": 0.0, "p": 0.0, "d": 0.0, "f": tb_magmom, "tot": tb_magmom},
+            {"s": 0.0, "p": 0.0, "d": 0.0, "f": tb_magmom, "tot": tb_magmom},
+        )
+        run_check(vf, "MAGNETISM", valid)
+
     # Element Po / Am present
     for unsupported_ele in ("Po", "Am"):
         vf = copy.deepcopy(vf_og)
